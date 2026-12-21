@@ -88,7 +88,7 @@ export const SEED_CONTENT: SiteContent = {
       kind: 'education',
       title: 'Engenharia de Software',
       org: 'Inatel',
-      start: '2025',
+      start: '2023',
       end: null,
       description: 'Graduação em Engenharia de Software no Instituto Nacional de Telecomunicações, em Santa Rita do Sapucaí (MG).',
       highlights: [
