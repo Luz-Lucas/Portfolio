@@ -93,7 +93,8 @@ export const SEED_CONTENT: SiteContent = {
       description: 'Graduação em Engenharia de Software no Instituto Nacional de Telecomunicações, em Santa Rita do Sapucaí (MG).',
       highlights: [
         'Disciplinas de algoritmos, estruturas de dados e linguagens de programação',
-        'Projetos pessoais em paralelo: Shattered Chalice, WON e Organize',
+        'Projeto pessoal privado: WON, antivírus e limpador de arquivos para Windows em Rust',
+        'Em breve: Shattered Chalice e Organize serão lançados',
       ],
     },
   ],
