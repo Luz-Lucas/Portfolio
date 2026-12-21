@@ -55,7 +55,15 @@ const loadRows = unstable_cache(
 export async function getProjects(): Promise<ProjectsResult> {
   const username = githubUsername();
 
-  const rows = isSupabaseConfigured() ? await loadRows() : [];
+  let rows: ProjectRow[] = [];
+  if (isSupabaseConfigured()) {
+    try {
+      rows = await loadRows();
+    } catch (err) {
+      // Sem a curadoria salva, mostra os repositórios na ordem padrão.
+      console.error('[projects] Supabase indisponível, usando a ordem padrão:', err);
+    }
+  }
   try {
     const repos = await fetchPublicRepos(username);
     return mergeProjects(repos, rows);

@@ -19,7 +19,7 @@ export function buildSiteContent(rows: Row[]): SiteContent {
     contact: pick('contact'),
     skills: pick('skills'),
     experience: pick('experience'),
-    cvUrl: cv?.url ?? null,
+    cvUrl: cv?.url ?? SEED_CONTENT.cvUrl,
   };
 }
 
@@ -35,5 +35,11 @@ const loadContent = unstable_cache(
 
 export async function getSiteContent(): Promise<SiteContent> {
   if (!isSupabaseConfigured()) return SEED_CONTENT;
-  return loadContent();
+  try {
+    return await loadContent();
+  } catch (err) {
+    // Supabase pausado ou fora do ar: o site continua com o conteúdo padrão em vez de quebrar.
+    console.error('[content] Supabase indisponível, usando o conteúdo padrão:', err);
+    return SEED_CONTENT;
+  }
 }
