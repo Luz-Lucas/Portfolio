@@ -23,7 +23,7 @@ describe('buildSiteContent', () => {
   it('falls back to the seed for missing keys', () => {
     const c = buildSiteContent([]);
     expect(c.skills).toEqual(SEED_CONTENT.skills);
-    expect(c.cvUrl).toBeNull();
+    expect(c.cvUrl).toBe(SEED_CONTENT.cvUrl);
   });
 });
 
@@ -43,11 +43,12 @@ describe('getSiteContent', () => {
     expect(select).not.toHaveBeenCalled();
   });
 
-  it('throws when Supabase errors so the last good page keeps being served', async () => {
+  it('falls back to the seed when Supabase errors (paused project), so builds and pages keep working', async () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://x.supabase.co';
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon';
     select.mockResolvedValue({ data: null, error: { message: 'paused' } });
-    await expect(getSiteContent()).rejects.toThrow('paused');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await getSiteContent()).toEqual(SEED_CONTENT);
   });
 
   it('reads rows from Supabase when configured', async () => {

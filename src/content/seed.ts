@@ -7,21 +7,21 @@ import type { SiteContent } from './types';
 export const SEED_CONTENT: SiteContent = {
   readme: {
     body:
-      'Olá! Eu sou o **Lucas Luz**, estudante de Engenharia de Software e desenvolvedor front-end em Minas Gerais.\n\n' +
+      'Olá! Eu sou o **Lucas Luz**, estudante de Engenharia de Software no Inatel e desenvolvedor freelancer front-end em Minas Gerais.\n\n' +
       'Clique nos ícones à esquerda para ver meus projetos, skills e experiência. ' +
       'Prefere ir direto ao ponto? Abra o **Currículo.pdf** ou o **Contato**.',
   },
   about: {
     name: 'Lucas Luz',
-    role: 'Desenvolvedor Front-end',
+    role: 'Desenvolvedor Freelancer · Front-end',
     bio:
-      'Estudante de Engenharia de Software natural de Minas Gerais, atuando como desenvolvedor júnior na CP2. ' +
-      'Construo aplicações voltadas ao cliente com React e TypeScript, com foco em interfaces responsivas e performáticas.\n\n' +
-      'Domino ferramentas modernas de front-end e venho me expandindo para full-stack. ' +
+      'Estudante de Engenharia de Software no Inatel e desenvolvedor freelancer em Minas Gerais. ' +
+      'Construo aplicações voltadas ao cliente com React e TypeScript, com foco em interfaces responsivas, acessíveis e performáticas.\n\n' +
+      'Venho me expandindo para full-stack (Node.js, APIs REST e bancos de dados) e também estudo cibersegurança e gestão de projetos. ' +
       'Trabalho bem em times ágeis, valorizando revisões de código e pair programming para entregar um trabalho de qualidade.\n\n' +
       'Português nativo · inglês fluente.',
     location: 'Minas Gerais, Brasil',
-    availability: 'Disponível para trabalho',
+    availability: 'Disponível para projetos freelance e estágio',
     photoUrl: '/images/foto.webp',
   },
   contact: {
@@ -51,60 +51,52 @@ export const SEED_CONTENT: SiteContent = {
       description: 'Código testado, rápido e versionado.',
       items: [{ name: 'Testes automatizados' }, { name: 'Performance e acessibilidade' }, { name: 'Git' }],
     },
+    {
+      group: 'Processos e segurança',
+      description: 'Automação de processos, gestão de projetos e fundamentos de cibersegurança.',
+      items: [{ name: 'ServiceNow' }, { name: 'Gestão de projetos ágeis' }, { name: 'Cibersegurança' }],
+    },
   ],
   experience: [
     {
       kind: 'job',
-      title: 'Desenvolvedor Júnior',
-      org: 'CP2 Junior Company',
-      start: '2024',
-      end: null,
-      description: 'Construindo aplicações web responsivas e voltadas ao cliente com React e TypeScript em times multidisciplinares.',
-      highlights: [
-        'Desenvolvi mais de 5 projetos de clientes com React e TypeScript',
-        'Implementei designs responsivos, melhorando a experiência mobile',
-        'Participei de cerimônias ágeis e revisões de código',
-      ],
-    },
-    {
-      kind: 'job',
-      title: 'Especialização em Gestão de Pessoas e Recursos',
-      org: 'CP2 Junior Company',
-      start: '2024',
-      end: null,
-      description: 'Atuação complementar dentro da CP2, organizando pessoas e recursos entre projetos e apoiando o time no dia a dia.',
-      highlights: [
-        'Apoio na organização de tarefas e prazos entre membros do time',
-        'Alinhamento entre áreas técnicas e de negócio',
-        'Acompanhamento de entregas e alocação de recursos',
-      ],
-    },
-    {
-      kind: 'job',
-      title: 'Desenvolvedor Full Stack',
-      org: 'Freelancer',
+      title: 'Desenvolvedor Freelancer',
+      org: 'Autônomo',
       start: '2023',
       end: null,
-      description: 'Desenvolvimento de aplicações web completas para clientes independentes, do front-end ao back-end.',
+      description: 'Desenvolvimento de aplicações web para clientes independentes, do front-end ao back-end.',
       highlights: [
-        'Entrega de projetos ponta a ponta, do design à implantação',
-        'Integração de front-end em React com APIs e bancos de dados',
-        'Comunicação direta com clientes para levantar requisitos e prazos',
+        'Entrega de projetos ponta a ponta, do levantamento de requisitos à implantação',
+        'Front-end em React e TypeScript integrado a APIs e bancos de dados',
+        'Comunicação direta com clientes para definir escopo, prazos e prioridades',
+      ],
+    },
+    {
+      kind: 'job',
+      title: 'Desenvolvedor e Diretor de Projetos',
+      org: 'CP2 Junior Company (CP2eJr)',
+      start: '2024',
+      end: '2026',
+      description: 'Empresa júnior do Inatel. Hoje sou membro sem função fixa.',
+      highlights: [
+        'Desenvolvi mais de 5 projetos de clientes com React e TypeScript, com foco em design responsivo',
+        'Dirigi o Núcleo de Projetos: organização de pessoas, prazos e recursos entre projetos',
+        'Participei de cerimônias ágeis e revisões de código; liderei a reformulação do onboarding de novos membros',
       ],
     },
     {
       kind: 'education',
-      title: 'Estudante de Engenharia de Software',
-      org: 'Universidade',
-      start: '2023',
+      title: 'Engenharia de Software',
+      org: 'Inatel',
+      start: '2025',
       end: null,
-      description: 'Cursando graduação em Engenharia de Software, além de projetos extracurriculares de programação.',
+      description: 'Graduação em Engenharia de Software no Instituto Nacional de Telecomunicações, em Santa Rita do Sapucaí (MG).',
       highlights: [
-        'Membro ativo da comunidade de programação',
-        'Cursei disciplinas avançadas de algoritmos e estruturas de dados',
-        'Liderei projetos em equipe em disciplinas de desenvolvimento ágil',
+        'Disciplinas de algoritmos, estruturas de dados e linguagens de programação',
+        'Projetos pessoais em paralelo: Shattered Chalice, WON e Organize',
       ],
     },
   ],
-  cvUrl: null,
+  // Currículo publicado junto com o site; um PDF enviado no admin tem prioridade.
+  cvUrl: '/curriculo.pdf',
 };
