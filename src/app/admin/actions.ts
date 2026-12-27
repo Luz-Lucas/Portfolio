@@ -69,7 +69,7 @@ export async function listAdminProjects(): Promise<{ projects: AdminProject[]; g
   await requireAdmin();
   const username = githubUsername();
   let githubError = false;
-  // GitHub fora do ar não pode travar o resto do painel (textos, currículo, skills).
+  // GitHub fora do ar não pode travar o resto do painel (textos, skills).
   const reposPromise = (username ? fetchPublicRepos(username) : Promise.resolve([])).catch((err) => {
     console.error('[admin] GitHub indisponível:', err);
     githubError = true;
@@ -88,39 +88,13 @@ export async function listAdminProjects(): Promise<{ projects: AdminProject[]; g
   return { projects: combineAdminProjects(repos, rows), githubError };
 }
 
-export async function uploadCv(form: FormData): Promise<ActionResult> {
-  await requireAdmin();
-  const checked = await checkFile(form.get('file') as File | null, 'cv');
-  if (!checked.ok) return checked;
-
-  const db = createAdminClient();
-  const { data: current } = await db.from('content').select('value').eq('key', 'cv').maybeSingle();
-  const previousPath = (current?.value as { path?: string } | undefined)?.path;
-
-  const path = `curriculo-${Date.now()}.pdf`;
-  const bucket = db.storage.from('cv');
-  const { error: upErr } = await bucket.upload(path, checked.bytes, { contentType: 'application/pdf' });
-  if (upErr) return { ok: false, error: `Falha no upload: ${upErr.message}` };
-
-  const url = bucket.getPublicUrl(path).data.publicUrl;
-  const { error } = await db.from('content').upsert({ key: 'cv', value: { url, path }, updated_at: new Date().toISOString() });
-  if (error) {
-    await bucket.remove([path]);
-    return { ok: false, error: `Erro ao salvar: ${error.message}` };
-  }
-  if (previousPath && previousPath !== path) await bucket.remove([previousPath]);
-
-  revalidateTag('content');
-  return { ok: true };
-}
-
 export async function uploadImage(
   form: FormData,
   purpose: 'photo' | 'cover',
 ): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
   await requireAdmin();
   if (purpose !== 'photo' && purpose !== 'cover') return { ok: false, error: 'Destino de upload inválido.' };
-  const checked = await checkFile(form.get('file') as File | null, 'image');
+  const checked = await checkFile(form.get('file') as File | null);
   if (!checked.ok) return checked;
 
   const path = `${purpose}/${Date.now()}.${EXTENSIONS[checked.type]}`;
