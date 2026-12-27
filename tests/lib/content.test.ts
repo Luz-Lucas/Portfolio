@@ -10,14 +10,14 @@ vi.mock('next/cache', () => ({ unstable_cache: (fn: () => unknown) => fn }));
 const { buildSiteContent, getSiteContent } = await import('@/lib/content');
 
 describe('buildSiteContent', () => {
-  it('maps rows into SiteContent, cv.url → cvUrl', () => {
+  it('maps rows into SiteContent and keeps the versioned cv, ignoring any cv row', () => {
     const about = { ...SEED_CONTENT.about, name: 'Lucas' };
     const c = buildSiteContent([
       { key: 'about', value: about },
       { key: 'cv', value: { url: 'https://x/cv.pdf' } },
     ]);
     expect(c.about.name).toBe('Lucas');
-    expect(c.cvUrl).toBe('https://x/cv.pdf');
+    expect(c.cvUrl).toBe('/curriculo.pdf');
   });
 
   it('falls back to the seed for missing keys', () => {

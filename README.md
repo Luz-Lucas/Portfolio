@@ -1,6 +1,6 @@
 # Portfólio 3D — computador anos 90
 
-Portfólio pessoal: uma escrivaninha noturna em 3D com um PC bege e monitor CRT. A câmera se aproxima, o monitor liga e aparece uma área de trabalho estilo Windows 95 em que cada ícone é um app (Sobre mim, Projetos, Skills, Experiência, Currículo, Contato…). Um painel em `/admin` edita textos, curadoria de projetos do GitHub e o currículo, sem novo deploy.
+Portfólio pessoal: uma escrivaninha noturna em 3D com um PC bege e monitor CRT. A câmera se aproxima, o monitor liga e aparece uma área de trabalho estilo Windows 95 em que cada ícone é um app (Sobre mim, Projetos, Skills, Experiência, Currículo, Contato…). Um painel em `/admin` edita textos e a curadoria de projetos do GitHub, sem novo deploy.
 
 - **Stack:** Next.js 15 (App Router) · React Three Fiber · Supabase (Postgres + Storage + Auth) · Resend · Vercel
 - **Design e plano:** `docs/superpowers/specs/` e `docs/superpowers/plans/`
@@ -78,10 +78,14 @@ Acesse `/admin` e entre com o GitHub.
 
 - **Textos:** Leia-me, Sobre mim (com foto) e Contato.
 - **Projetos:** marque quais repositórios aparecem, ordene e personalize descrição, demo e capa. "Atualizar do GitHub" busca repositórios novos.
-- **Currículo:** envie um PDF (até 4 MB). Ele substitui o anterior.
 - **Skills / Experiência:** listas editáveis.
 
 Ao salvar, o site é atualizado em segundos.
+
+## Currículo
+
+O currículo é o arquivo `public/curriculo.pdf`, versionado no repositório. Para trocar, substitua o arquivo e faça o deploy.
+O `npm run build` falha se ele sumir ou não for um PDF.
 
 ## Cena 3D
 

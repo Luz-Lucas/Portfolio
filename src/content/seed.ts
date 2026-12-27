@@ -98,6 +98,6 @@ export const SEED_CONTENT: SiteContent = {
       ],
     },
   ],
-  // Currículo publicado junto com o site; um PDF enviado no admin tem prioridade.
+  // Currículo publicado junto com o site. Para trocar, substitua public/curriculo.pdf.
   cvUrl: '/curriculo.pdf',
 };

@@ -13,7 +13,7 @@ export function ImageUpload({ purpose, onUploaded }: { purpose: 'photo' | 'cover
   function onChange() {
     const file = input.current?.files?.[0];
     if (!file) return;
-    const check = validateUpload(file, 'image');
+    const check = validateUpload(file);
     if (!check.ok) {
       setError(check.error);
       if (input.current) input.current.value = '';

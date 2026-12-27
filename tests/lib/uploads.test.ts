@@ -4,23 +4,14 @@ import { sniffType, validateUpload } from '@/lib/uploads';
 const MB = 1024 * 1024;
 
 describe('validateUpload', () => {
-  it('accepts a 4 MB pdf as cv', () => {
-    expect(validateUpload({ type: 'application/pdf', size: 3.9 * MB }, 'cv')).toEqual({ ok: true });
-  });
-  it('rejects a png as cv', () => {
-    expect(validateUpload({ type: 'image/png', size: MB }, 'cv')).toEqual({ ok: false, error: 'O currículo precisa ser um PDF.' });
-  });
-  it('rejects a pdf over 4 MB (Vercel caps request bodies at 4.5 MB)', () => {
-    expect(validateUpload({ type: 'application/pdf', size: 4.2 * MB }, 'cv')).toEqual({ ok: false, error: 'Arquivo maior que 4 MB.' });
-  });
   it('accepts a 1 MB webp image', () => {
-    expect(validateUpload({ type: 'image/webp', size: MB }, 'image')).toEqual({ ok: true });
+    expect(validateUpload({ type: 'image/webp', size: MB })).toEqual({ ok: true });
   });
   it('rejects a pdf as image', () => {
-    expect(validateUpload({ type: 'application/pdf', size: MB }, 'image').ok).toBe(false);
+    expect(validateUpload({ type: 'application/pdf', size: MB }).ok).toBe(false);
   });
   it('rejects a 3 MB image', () => {
-    expect(validateUpload({ type: 'image/jpeg', size: 3 * MB }, 'image')).toEqual({ ok: false, error: 'Imagem maior que 2 MB.' });
+    expect(validateUpload({ type: 'image/jpeg', size: 3 * MB })).toEqual({ ok: false, error: 'Imagem maior que 2 MB.' });
   });
 });
 
